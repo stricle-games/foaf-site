@@ -1,118 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Friends of a Feather</title>
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Freckle+Face&display=swap" rel="stylesheet" />
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="css/style.css" />
-
-  <link rel="icon" href="img/icon.ico" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends of a Feather</title>
+<meta name="description" content="Explore a dance club, rob a dinosaur, crash a wedding: just your average turn-based RPG. Coming to PC in 2027. Wishlist it on Steam.">
+<meta property="og:title" content="Friends of a Feather">
+<meta property="og:description" content="Explore a dance club, rob a dinosaur, crash a wedding: just your average turn-based RPG.">
+<meta property="og:image" content="https://www.foafgame.com/images/site/previa.png">
+<meta property="og:url" content="https://www.foafgame.com/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.foafgame.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/site/icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#fefae0;--night:#1d002e;--plum:#4b0f73;--gold:#ffd23f;--lilac:#e3bdf0;--sky:#8fc3f5}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--night);font:500 19px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block;image-rendering:pixelated}
+h1,h2,h3{font-family:Chewy,cursive;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}h2{font-size:clamp(38px,5vw,60px)}h3{font-size:30px}
+p{margin:0;max-width:60ch}a{color:inherit}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(56px,8vw,104px)}
+:focus-visible{outline:3px solid #0a6cff;outline-offset:3px}.night :focus-visible{outline-color:var(--gold)}
+header{position:sticky;top:0;z-index:20;background:var(--night);color:#fff}
+header .w{display:flex;align-items:center;gap:26px;min-height:68px}header img{height:54px}
+header nav{display:flex;gap:22px;margin-left:auto}header nav a{text-decoration:none;font-weight:700;padding:12px 0}header nav a:hover{color:var(--gold)}
+.lang{font:700 16px Nunito,sans-serif;background:none;color:#fff;border:2px solid #7d5a93;border-radius:10px;min-height:44px;padding:0 13px;cursor:pointer}.lang:hover{border-color:#fff}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border-radius:14px;font:400 23px/1.1 Chewy,cursive;text-decoration:none;border:3px solid var(--night);cursor:pointer;text-align:center;transition:transform .12s}
+.b:hover{transform:translateY(-3px)}.b:active{transform:none}
+.gold{background:var(--gold);color:var(--night)}.line{background:#fff;color:var(--night)}header .b{min-height:46px;font-size:20px;padding:6px 18px;white-space:nowrap}
+.night{background:var(--night);color:#f6ebff}.night .b{border-color:var(--gold)}
+#top{padding-block:clamp(26px,4vw,48px) 0;overflow:hidden;border-bottom:14px solid var(--night)}
+#top .w{display:grid;grid-template-columns:1fr 1.12fr;gap:36px;align-items:center}
+#top h1{font-size:clamp(40px,4.7vw,64px)}#top p{font-size:21px;margin:18px 0 26px}
+.art{align-self:end;width:auto;max-height:calc(100svh - 130px);margin-inline:auto}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.fact{font-weight:800;font-size:17px!important;margin-top:20px!important}
+.tr{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:center}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.vid{position:relative;display:block;border-radius:18px;overflow:hidden;border:5px solid var(--lilac)}.vid video{width:100%;aspect-ratio:4/3;object-fit:cover}
+.vid b{position:absolute;left:16px;top:16px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px)}.feat article{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}.feat img{width:150px;height:140px;object-fit:contain}.feat h3{margin-bottom:6px}
+.flock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;border-radius:24px;overflow:hidden}.flock article{background:var(--c);padding:24px 22px 0;display:flex;flex-direction:column;gap:8px;color:var(--night)}.flock img{height:220px;width:100%;margin-top:auto;object-fit:contain;object-position:50% 100%;padding-top:14px}.flock h3{font-size:38px}
+.sus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}.sus button{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:end;text-align:left;font:500 17px/1.4 Nunito,sans-serif;color:inherit;background:#340a4e;border:3px solid #340a4e;border-radius:18px;padding:16px 16px 0;cursor:pointer;overflow:hidden}.sus button:hover{border-color:var(--lilac)}.sus button[aria-pressed=true]{border-color:var(--gold);background:var(--plum)}.sus img{height:124px;width:120px;object-fit:contain;object-position:50% 100%}.sus span{align-self:center;padding-bottom:14px}.sus b{display:block;font:400 25px/1.1 Chewy,cursive;color:var(--gold);margin-bottom:4px}
+#ver{margin-top:20px;font:400 26px/1.3 Chewy,cursive;min-height:1.4em}
+.pl{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px max(20px,calc((100vw - 1200px)/2)) 18px;scrollbar-color:var(--plum) #eee3c8}.pl article{flex:0 0 min(420px,82vw);scroll-snap-align:center}.pl img{width:100%;border-radius:16px;border:4px solid var(--night)}.pl h3{margin:14px 0 4px}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}.shop article{border:4px solid var(--night);border-radius:22px;padding:26px;background:#fff;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.shop article:first-child{background:var(--gold)}.shop img{width:120px;height:110px;object-fit:contain}.shop ul{margin:12px 0 16px;padding-left:20px}.shop .p{font-weight:800}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,80px);align-items:start}
+details{border-bottom:3px solid var(--night);padding:6px 0}summary{font:400 25px/1.2 Chewy,cursive;cursor:pointer;padding:12px 0}details p{padding-bottom:14px}
+.news{background:var(--lilac);border-radius:24px;padding:30px}form{display:grid;gap:12px;margin-top:18px}input{font:500 18px Nunito,sans-serif;padding:14px;border:3px solid var(--night);border-radius:12px;background:#fff;color:var(--night);width:100%}.news small{display:block;font-size:15px;margin-top:12px}
+footer{padding-block:44px}footer .w{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center}footer img{height:80px}footer a{font-weight:700;padding:10px 0}
+@media(max-width:1000px){header nav{display:none}header .w{gap:12px}header .lang{margin-left:auto}#top .w,.tr,.two{grid-template-columns:1fr}.art{order:-1;max-height:44svh}#top h1{font-size:40px}.flock{grid-template-columns:1fr 1fr}.sus,.feat,.shop{grid-template-columns:1fr}.fact{margin-bottom:26px!important}}
+@media(min-width:620px) and (max-width:1000px){.sus{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.art{max-height:35svh}#top .w{gap:20px}header img{height:42px}header .b{font-size:18px;padding:6px 12px}#top h1{font-size:33px}#top p{font-size:18px;margin:12px 0 18px}#top .cta .b{flex:1 1 100%}.flock article{padding:18px 14px 0}.flock h3{font-size:29px}.flock p{font-size:16px;line-height:1.4}.flock img{height:140px}.feat article{grid-template-columns:96px 1fr;gap:16px}.feat img{width:96px;height:100px}.shop article{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b{transition:none}}
+</style>
 </head>
 <body>
-
-  <header class="banner">
-    <h1 class="logo">
-  <img src="images/site_logo.png" alt="Friends of a Feather logo" />
-</h1>
-  </header>
-
-  <main class="faixa-roxa">
-    
-    <div class="wrapper">
-
-
-<section class="video">
-  <div class="watchtrailer">
-  <h2>Watch the Trailer</h2>
-  </div>
-  <div class="video-container">
-    <iframe 
-      src="https://www.youtube.com/embed/sNu8qDPd9no"
-      title="YouTube video player"
-      allowfullscreen>
-    </iframe>
-  </div>
-</section>
-
-      
-    <section class="intro">
-      <p>Explore a dance club, rob a dinosaur, crash a wedding — just your average <strong>turn-based RPG</strong>.</p>
-    </section>
-
-    <nav class="buttons">
-    
-      <a href="https://store.steampowered.com/app/3999630/Friends_of_a_Feather/?curator_clanid=4777282" class="btn">
-        <img src="images/icon/steam.svg" class="icon-white" alt=" "/>
-        Steam
-      </a>
-      <!--
-      <a href="#" class="btn">
-        <img src="images/icon/kickstarter.svg" class="icon-white" alt=" " />
-        Kickstarter
-      </a>
-      -->
-      <a href="https://stricle.itch.io/friends-of-a-feather" class="btn">
-        <img src="images/icon/itchdotio.svg" class="icon-white" alt=" " />
-        Itch.io
-      </a>
-      <a href="https://discord.gg/Su9n2ZSpwF" class="btn">
-        <img src="images/icon/discord.svg" class="icon-white" alt=" " />
-        Discord
-      </a>
-    </nav>
-
-    <section class="screenshots">
-      <article class="screenshot">
-        <h2>Something’s hiding</h2>
-        <p>Wander off the beaten path to find secret rooms, strange artifacts, and stories that others missed.</p>
-        <img src="images/im5.png" alt="Screenshot of game environment" />
-      </article>
-
-      <article class="screenshot">
-        <h2>Strategy over strength</h2>
-        <p>No EXP. No grinding. Just strange items and a few clever tricks between you and total disaster.</p>
-        <img src="images/im9.png" alt="Screenshot of characters" />
-      </article>
-      
-      <article class="screenshot">
-        <h2>Talk first. Regret later.</h2>
-        <p>Conversations might unlock items, backstories, or your desire to uninstall the game... It’s part of the charm.</p>
-        <img src="images/im4.png" alt="Screenshot of game environment" />
-      </article>
-
-      <article class="screenshot">
-        <h2>They’re just kids</h2>
-        <p>They laugh, cry, fight strange foes, and cling to each other when the world forgets to be kind.</p>
-        <img src="images/im0.png" alt="Screenshot of characters" />
-      </article>
-      </section>
-    </div>
- 
-  <div class="wrapper">
-  <section class="newsletter">
-      <h2>Subscribe for Updates</h2>
-      <iframe 
-    src="form.html" 
-    style="border: none; width: 100%; height: 400px; background-color: #1d002e;" 
-    scrolling="no">
-  </iframe>
-    </section>
-    </div>
-
- </main> 
-    
-  <footer class="footer">
-  FRIENDS OF A FEATHER &copy; Stricle 2016-2025. All rights reserved.<br>
-  <a href="mailto:stricle.art@gmail.com">stricle.art@gmail.com</a>
-  </footer>
-
+<header><div class="w"><a href="#top"><img src="images/site/logo.png" alt="Friends of a Feather"></a><nav><a href="#flock" data-pt="Personagens">Characters</a><a href="#suspects" data-pt="Suspeitos">Suspects</a><a href="#places" data-pt="Lugares">Places</a><a href="#join" data-pt="Participe">Join in</a></nav><button class="lang" lang="pt-BR">Português</button><a class="b gold" href="https://store.steampowered.com/app/3999630/?utm_source=site&utm_medium=nav" data-pt="Lista de desejos">Wishlist</a></div></header>
+<main>
+<section id="top"><div class="w"><div><h1 data-pt="Explore uma boate, roube um dinossauro, arruíne um casamento.">Explore a dance club, rob a dinosaur, crash a wedding.</h1><p data-pt="Só mais um RPG de turnos comum. O tímido Kino procura os pais desaparecidos com um fantasma, um pássaro “lendário” e uma menina que só tinha saído para comprar leite.">Just your average turn-based RPG. Timid Kino is looking for his missing parents, with a ghost, a “legendary” bird, and a girl who only went out to buy milk.</p><div class="cta"><a class="b gold" href="https://store.steampowered.com/app/3999630/?utm_source=site&utm_medium=hero" data-pt="Pôr na lista de desejos da Steam">Wishlist on Steam</a><a class="b line" href="https://www.youtube.com/watch?v=sNu8qDPd9no" data-pt="Ver o trailer">Watch the trailer</a></div><p class="fact" data-pt="PC, em 2027. De 3 a 6 horas. Inglês e português do Brasil.">PC, 2027. 3 to 6 hours. English and Brazilian Portuguese.</p></div><img class="art" src="images/site_logo.png" width="1024" height="878" alt="Friends of a Feather logo, with Doki the bird, Charlotte with a pink flower in her hair, and Kino"></div></section>
+<section class="night"><div class="w tr"><a class="vid" href="https://www.youtube.com/watch?v=sNu8qDPd9no" aria-label="Watch the trailer on YouTube"><video src="images/site/v_casamento.mp4" poster="images/site/l_casamento.png" autoplay muted loop playsinline></video><b class="b gold" data-pt="Trailer completo">Play the full trailer</b></a><div><h2 data-pt="Esse casamento vai dar errado">This wedding will not go well</h2><p style="margin-top:16px" data-pt="Kino chega em casa no dia do aniversário e não encontra ninguém. O pai sumiu. A mãe também. A pista aponta para o leste, e no caminho há tabernas, mansões, boates e gente demais querendo brigar.">Kino comes home on his birthday and finds nobody. His father is gone. So is his mother. The trail leads east, through taverns, mansions, dance clubs, and far too many people who want a fight.</p></div></div></section>
+<section><div class="w feat">
+<article><img src="images/site/lampiao.png" alt=""><div><h3 data-pt="Tem coisa escondida">Something’s hiding</h3><p data-pt="Saia do caminho para achar salas secretas, artefatos estranhos e histórias que os outros perderam.">Wander off the beaten path to find secret rooms, strange artifacts, and stories that others missed.</p></div></article>
+<article><img src="images/site/tubarao.png" alt=""><div><h3 data-pt="Estratégia, não força">Strategy over strength</h3><p data-pt="Sem EXP. Sem repetir luta. Só itens estranhos e uns truques espertos entre você e o desastre total.">No EXP. No grinding. Just strange items and a few clever tricks between you and total disaster.</p></div></article>
+<article><img src="images/site/gosty_ironico.png" alt=""><div><h3 data-pt="Fale primeiro. Arrependa-se depois.">Talk first. Regret later.</h3><p data-pt="Conversas podem liberar itens, histórias ou a sua vontade de desinstalar o jogo. Faz parte do charme.">Conversations might unlock items, backstories, or your desire to uninstall the game... It’s part of the charm.</p></div></article>
+<article><img src="images/site/kino_medo.png" alt=""><div><h3 data-pt="São só crianças">They’re just kids</h3><p data-pt="Eles riem, choram, enfrentam inimigos estranhos e se agarram uns aos outros quando o mundo esquece de ser gentil.">They laugh, cry, fight strange foes, and cling to each other when the world forgets to be kind.</p></div></article>
+</div></section>
+<section id="flock" style="padding-top:0"><div class="w"><h2 data-pt="Conheça o bando">Meet the flock</h2><div class="flock">
+<article style="--c:#a9d3fb"><h3>Kino</h3><p data-pt="Tímido. O chapéu é importante. Deixa os outros falarem.">Timid. The hat matters. Lets the others do the talking.</p><img src="images/site/kino.png" alt="Kino, a blue boy in a hat"></article>
+<article style="--c:#d9b8ff"><h3>Gosty</h3><p data-pt="Fantasma. Diz que é o padrinho. Chega atrasado às festas.">A ghost. Says he’s the godfather. Arrives late to parties.</p><img src="images/site/gosty.png" alt="Gosty, a purple ghost"></article>
+<article style="--c:#ffd23f"><h3>Doki</h3><p data-pt="Herói “lendário”. Caiu do céu como um meteoro. De propósito, claro.">A “legendary” hero. Fell from the sky like a meteor. On purpose, sure.</p><img src="images/site/doki.png" alt="Doki, a blue bird"></article>
+<article style="--c:#ffb3d1"><h3>Charlotte</h3><p data-pt="Saiu para comprar leite. Ainda não voltou.">Went out to buy milk. Hasn’t gone back yet.</p><img src="images/site/charlotte.png" alt="Charlotte, with a pink flower in her hair"></article>
+</div></div></section>
+<section id="suspects" class="night"><div class="w"><h2 data-pt="Quem levou os pais do Kino?">Who took Kino’s parents?</h2><p style="margin-top:12px" data-pt="Todo mundo é suspeito. Acuse alguém.">Everyone is a suspect. Accuse somebody.</p><div class="sus" id="su"></div><p id="ver" aria-live="polite"></p></div></section>
+<section id="places" style="padding-inline:0"><div class="w"><h2 data-pt="Lugares para visitar (e ser expulso)">Places to visit (and be thrown out of)</h2></div><div class="pl" id="pl" tabindex="0" role="region" aria-label="Places"></div></section>
+<section id="join" style="padding-top:0"><div class="w"><h2 data-pt="Entre para o bando">Join the flock</h2><div class="shop">
+<article><div><h3 data-pt="Na Steam">On Steam</h3><p style="margin:12px 0 16px" data-pt="O jogo sai em 2027. A lista de desejos avisa no dia e ajuda muito um jogo pequeno.">The game comes out in 2027. A wishlist tells you on the day, and really helps a small game.</p><a class="b line" href="https://store.steampowered.com/app/3999630/?utm_source=site&utm_medium=join" data-pt="Pôr na lista de desejos">Wishlist now</a></div><img src="images/site/kino_apoie.png" alt="Kino holding a sign that says Support us"></article>
+<article><div><h3 data-pt="No Discord">On Discord</h3><p style="margin:12px 0 16px" data-pt="Fale com quem faz o jogo e com quem está esperando por ele.">Talk to whoever makes the game, and to whoever is waiting for it.</p><a class="b gold" href="https://discord.gg/Su9n2ZSpwF" data-pt="Entrar no Discord">Join the Discord</a></div><img src="images/site/doki_ok.png" alt="Doki, a blue bird"></article>
+</div></div></section>
+<section style="padding-top:0"><div class="w two"><div><h2 data-pt="Perguntas justas">Fair questions</h2><div style="margin-top:14px">
+<details open><summary data-pt="Quando sai?">When does it come out?</summary><p data-pt="Em 2027, para PC (Windows).">In 2027, for PC (Windows).</p></details>
+<details><summary data-pt="Quanto tempo dura?">How long is it?</summary><p data-pt="De 3 a 6 horas, dependendo de quantas portas você abre.">3 to 6 hours, depending on how many doors you open.</p></details>
+<details><summary data-pt="Tem batalha aleatória?">Are there random battles?</summary><p data-pt="Não. Nem EXP. Ninguém tem tempo para isso.">No. No EXP either. Nobody’s got time for that.</p></details>
+<details><summary data-pt="Em que línguas?">Which languages?</summary><p data-pt="Inglês e português do Brasil.">English and Brazilian Portuguese.</p></details>
+</div></div>
+<div class="news"><h3 style="font-size:36px" data-pt="Receba novidades">Subscribe for updates</h3><p data-pt="Só quando houver notícia de verdade.">Only when there is real news.</p><form action="https://assets.mailerlite.com/jsonp/1567481/forms/156129576541488578/subscribe" method="post" target="_blank"><label for="em" data-pt="Seu e-mail">Your e-mail</label><input id="em" name="fields[email]" type="email" required autocomplete="email"><button class="b gold" data-pt="Assinar">Subscribe</button><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><p id="msg" aria-live="polite"></p></form><small data-pt="Usado só para isto. Dá para sair quando quiser.">Used for this and nothing else. Leave whenever you want.</small></div></div></section>
+</main>
+<footer class="night"><div class="w"><img src="images/site/logo.png" alt=""><a href="https://discord.gg/Su9n2ZSpwF">Discord</a><a href="https://stricle.itch.io/friends-of-a-feather">Itch.io</a><a href="mailto:stricle.art@gmail.com">stricle.art@gmail.com</a><span>© Stricle 2016–2026</span></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let pt=/^pt/i.test(navigator.language);try{const l=localStorage.getItem('lang');if(l)pt=l=='pt'}catch{}const T=(a,b)=>pt?b:a;
+const S=[
+['galak','The Galakbuster','Galakbuster','Fox’s brother. “Before you ask: no, it wasn’t me.”','Irmão do Fox. Avisa antes de perguntarem: não foi ele.','He told you before you asked. Suspicious.','Ele avisou antes de você perguntar. Suspeito.'],
+['asker','Asker','Asker','Very worried. Very polite. Very well dressed.','Muito preocupado. Muito educado. Muito bem vestido.','He thanked you for the accusation.','Ele agradeceu pela acusação.'],
+['jaclope','Jaclope','Jaclope','Not afraid of Fox. Said it twice, louder.','Não tem medo do Fox. Repetiu mais alto.','He is challenging you to a fight now.','Agora ele quer brigar com você.'],
+['cybereye','CyberEye','CyberEye','Leaves letters on other people’s tables.','Deixa cartas na mesa dos outros.','She has already read your accusation.','Ela já leu a sua acusação.'],
+['pyros','Pyros','Pyros','On fire. Says that is normal.','Está pegando fogo. Diz que é normal.','The accusation burned before he could read it.','A acusação queimou antes que ele lesse.'],
+['ivaros','The birds','Os pássaros','All of them. Doki disagrees.','Todos eles. O Doki discorda.','Doki is offended. Doki is also a bird.','O Doki se ofendeu. O Doki também é um pássaro.']];
+const P=[
+['mansao_hall','The mansion with no logic','A mansão sem lógica','The doors make no sense and at least 355 dinosaurs died in here.','As portas não fazem sentido e pelo menos 355 dinossauros morreram aqui.'],
+['clube_dentro','The dance club','A boate','No kids allowed. Bring a fake moustache.','Proibido para crianças. Leve um bigode falso.'],
+['taberna','The tavern','A taberna','Two ninjas are hiding here. Please don’t say their names.','Duas ninjas estão escondidas aqui. Não diga o nome delas.'],
+['tigres','Secret Society of Tigers','Sociedade Secreta dos Tigres','Natural pools, moonlight, and a strict no-gossip rule.','Piscinas naturais, luar e fofoca proibida.'],
+['festival','The night festival','O festival','A mermaid, a fortune teller, and somebody else’s date to ruin.','Uma sereia, uma vidente e o encontro dos outros para estragar.'],
+['gambas','The opossum home','A casa dos gambás','The bed is shared with 3 or 4 locals.','A cama é dividida com 3 ou 4 moradores.']];
+let acc=-1;
+function draw(){
+ $('#su').innerHTML=S.map((s,i)=>`<button aria-pressed="${i==acc}" data-i="${i}"><img src="images/site/${s[0]}.png" alt=""><span><b>${T(s[1],s[2])}</b>${T(s[3],s[4])}</span></button>`).join('');
+ $('#ver').textContent=acc<0?'':T(S[acc][5],S[acc][6]);
+ $('#pl').innerHTML=P.map(p=>`<article><img src="images/site/l_${p[0]}.png" alt="" width="320" height="240" loading="lazy"><h3>${T(p[1],p[2])}</h3><p>${T(p[3],p[4])}</p></article>`).join('');
+}
+$('#su').onclick=e=>{const b=e.target.closest('button');if(!b)return;acc=+b.dataset.i;$$('#su button').forEach((x,i)=>x.setAttribute('aria-pressed',i==acc));$('#ver').textContent=T(S[acc][5],S[acc][6])};
+$$('[data-pt]').forEach(e=>e.dataset.en=e.innerHTML);
+const L=$('.lang');
+function lang(){document.documentElement.lang=pt?'pt-BR':'en';$$('[data-pt]').forEach(x=>x.innerHTML=pt?x.dataset.pt:x.dataset.en);L.textContent=pt?'English':'Português';L.lang=pt?'en':'pt-BR';draw()}
+L.onclick=()=>{pt=!pt;try{localStorage.setItem('lang',pt?'pt':'en')}catch{}lang()};
+$('.vid').onclick=e=>{e.preventDefault();const d=document.createElement('div');d.className='vid';d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/sNu8qDPd9no?autoplay=1" title="Friends of a Feather: trailer" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';$('.vid').replaceWith(d)};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=$('.vid video');v.removeAttribute('autoplay');v.pause()}
+$('form').onsubmit=async e=>{e.preventDefault();const f=e.target,m=$('#msg'),b=f.querySelector('button');b.disabled=true;m.textContent=T('Sending...','Enviando...');
+ try{const q=await(await fetch(f.action,{method:'POST',body:new FormData(f)})).json();if(!q.success)throw 0;f.reset();m.textContent=T('Done. Welcome to the flock!','Pronto. O bando agradece!')}
+ catch{m.textContent=T('That did not work. Check the address and try again.','Não deu certo. Confira o endereço e tente de novo.')}
+ b.disabled=false};
+lang();
+}
+</script>
 </body>
 </html>
-
-
-
