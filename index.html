@@ -105,7 +105,7 @@ P.S. Don’t just leave this letter lying on the table like you always do.</p></
   <div class="it" id="draw" style="--r:-5deg"><img src="images/site/desenho1.png" alt=""><b data-t="quadro.desenho">Self-portrait by Gosty. Nobody asked.</b></div>
   <p class="hint pc" data-t="quadro.dica_computador">Click a photo to open the file. Drag it to ruin the investigation.</p><p class="hint cel" data-t="quadro.dica_celular">Tap a photo to open the file.</p>
 </div></div>
-<section id="video"><div class="w"><a class="vid" href="https://www.youtube.com/watch?v=sNu8qDPd9no" data-ta="aria-label=video.botao" aria-label="Play the full trailer"><video src="images/site/v_gosty.mp4" poster="images/site/l_gosty.png" autoplay muted loop playsinline></video><b class="go" data-t="video.botao">Play the full trailer</b></a><div><h2 data-t="video.titulo">Security footage</h2><q data-t="video.frase">“This is the most depressing birthday I’ve ever seen.”</q><p data-t="video.texto">Kino’s parents vanish on his birthday, and the cake does not survive. Then a ghost shows up late and says he’s the godfather. The trail leads east, through taverns, mansions, dance clubs, and far too many people who want a fight.</p></div></div></section>
+<section id="video"><div class="w"><a class="vid" href="https://www.youtube.com/watch?v=5P09jCU7_qg" data-ta="aria-label=video.botao" aria-label="Play the full trailer"><video src="images/site/v_gosty.mp4" poster="images/site/l_gosty.png" autoplay muted loop playsinline></video><b class="go" data-t="video.botao">Play the full trailer</b></a><div><h2 data-t="video.titulo">Security footage</h2><q data-t="video.frase">“This is the most depressing birthday I’ve ever seen.”</q><p data-t="video.texto">Kino’s parents vanish on his birthday, and the cake does not survive. Then a ghost shows up late and says he’s the godfather. The trail leads east, through taverns, mansions, dance clubs, and far too many people who want a fight.</p></div></div></section>
 <section id="team" class="light"><div class="w"><h2 data-t="equipe.titulo">The investigators</h2><p class="lede" data-t="equipe.texto">None of them has done this before.</p><div class="team">
 <article style="--c:#a9d3fb"><div class="ph"><img src="images/site/kino_chapeu.png" alt=""></div><h3 data-t="kino.nome">Kino</h3><p data-t="kino.texto">Timid. The hat matters. Lets the others do the talking.</p></article>
 <article style="--c:#ffd23f"><div class="ph"><img src="images/site/doki.png" alt=""></div><h3 data-t="doki.nome">Doki</h3><p data-t="doki.texto">A “legendary” hero. Fell from the sky like a meteor. On purpose, sure.</p></article>
@@ -146,6 +146,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const previa='previa' in document.documentElement.dataset;
 let pt=/^pt/i.test(navigator.language);try{const l=localStorage.getItem('lang');if(l)pt=l=='pt'}catch{}
 const T=c=>TX[c][pt?1:0];
+// Trailer de cada idioma no YouTube
+const VID=()=>pt?'4cPfge-mFl4':'5P09jCU7_qg';
 // Escreve o texto; [[xxx]] vira tarja preta
 const por=(e,c)=>e.replaceChildren(...T(c).split(/\[\[(.+?)\]\]/).map((p,i)=>{if(i%2==0)return p;const t=document.createElement('span');t.className='tarja';t.textContent=p;t.setAttribute('aria-label',pt?'censurado':'censored');return t}));
 // Barbantes
@@ -167,10 +169,10 @@ $$('.it').forEach(e=>{let d=null,arrastou=false;
  if(e.dataset.k)e.onclick=()=>{if(arrastou){arrastou=false;return}abrir(e)}});
 // Idioma
 const L=$('.lang');
-function lang(){document.documentElement.lang=pt?'pt-BR':'en';$$('[data-t]').forEach(x=>por(x,x.dataset.t));$$('[data-ta]').forEach(x=>x.dataset.ta.split(' ').forEach(p=>{const[a,c]=p.split('=');x.setAttribute(a,T(c))}));L.textContent=pt?'English':'Português';L.lang=pt?'en':'pt-BR';carimbos();draw()}
+function lang(){document.documentElement.lang=pt?'pt-BR':'en';$$('[data-t]').forEach(x=>por(x,x.dataset.t));$$('[data-ta]').forEach(x=>x.dataset.ta.split(' ').forEach(p=>{const[a,c]=p.split('=');x.setAttribute(a,T(c))}));L.textContent=pt?'English':'Português';L.lang=pt?'en':'pt-BR';const v=$('a.vid');if(v)v.href='https://www.youtube.com/watch?v='+VID();carimbos();draw()}
 L.onclick=()=>{pt=!pt;try{localStorage.setItem('lang',pt?'pt':'en')}catch{}lang()};
 // Trailer (o YouTube não toca dentro de uma página aberta como arquivo)
-$('.vid').onclick=e=>{if(location.protocol=='file:')return;e.preventDefault();const d=document.createElement('div');d.className='vid';d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/sNu8qDPd9no?autoplay=1" title="Friends of a Feather: trailer" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';$('.vid').replaceWith(d)};
+$('.vid').onclick=e=>{if(location.protocol=='file:')return;e.preventDefault();const d=document.createElement('div');d.className='vid';d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+VID()+'?autoplay=1" title="Friends of a Feather: trailer" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';$('.vid').replaceWith(d)};
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=$('.vid video');v.removeAttribute('autoplay');v.pause()}
 // E-mail
 $('form').onsubmit=async e=>{e.preventDefault();const f=e.target,m=$('#msg'),b=f.querySelector('button');if(previa){m.textContent='Prévia: o formulário só envia no site publicado.';return}b.disabled=true;m.textContent=T('email.enviando');
